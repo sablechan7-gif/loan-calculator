@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华为优质员工个人消费贷款额度测算系统</title>
+    <style>
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background-color: #f5f7fa; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 650px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #0066cc; margin-bottom: 25px; font-size: 22px; }
+        .section-title { font-size: 15px; font-weight: bold; border-left: 4px solid #0066cc; padding-left: 10px; margin: 25px 0 15px 0; color: #444; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 14px; margin-bottom: 6px; color: #555; font-weight: bold; }
+        label.required::after { content: " *"; color: #d9383a; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; box-sizing: border-box; background-color: #fff; }
+        input:focus, select:focus { border-color: #0066cc; outline: none; }
+        .hint { display: block; font-size: 12px; color: #999; margin-top: 4px; }
+        .btn-container { margin-top: 25px; }
+        button { width: 100%; background: #0066cc; color: white; border: none; padding: 14px; font-size: 16px; border-radius: 4px; cursor: pointer; font-weight: bold; display: block; }
+        button:hover { background: #0052a3; }
+        #result { margin-top: 30px; padding: 20px; background: #f0f7ff; border-radius: 6px; border: 1px solid #bcd6ff; }
+        .result-item { margin-bottom: 10px; font-size: 15px; }
+        .result-highlight { font-size: 26px; color: #d9383a; font-weight: bold; }
+        .reject { color: #d9383a; font-weight: bold; font-size: 16px; }
+        .disclaimer { margin-top: 25px; padding-top: 15px; border-top: 1px solid #eee; text-align: center; color: #666; font-size: 13px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>华为优质员工个人消费贷款额度测算系统 (2026版)</h2>
+    
+    <div>
+        <div class="section-title">一、基本准入信息</div>
+        <div class="form-group">
+            <label class="required">年龄（周岁）</label>
+            <input type="number" id="age" placeholder="请输入18-60之间的数字">
+        </div>
+        <div class="form-group">
+            <label class="required">国籍</label>
+            <select id="nationality">
+                <option value="">--请选择国籍--</option>
+                <option value="CN">中国国籍（含港澳台）</option>
+                <option value="OTHER">其他国籍</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="required">深圳本地相关（满足任一即可）</label>
+            <select id="sz_related">
+                <option value="">--请选择客户工作/户籍地情况--</option>
+                <option value="YES">是 (深户/深圳社保纳税/深圳本地工作)</option>
+                <option value="NO">否</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="required">华为在职情况</label>
+            <select id="job_status">
+                <option value="">--请选择在职状态--</option>
+                <option value="YES">正式员工（非临退人员）</option>
+                <option value="NO">其他 / 临退人员</option>
+            </select>
+        </div>
+
+        <div class="section-title">二、职级与收入</div>
+        <div class="form-group">
+            <label class="required">华为职级</label>
+            <select id="level">
+                <option value="">--请选择职级--</option>
+                <option value="17">17级</option>
+                <option value="18">18级</option>
+                <option value="19">19级</option>
+                <option value="20">20级及以上</option>
+                <option value="under17">17级以下</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>职位级别</label>
+            <select id="position">
+                <option value="NORMAL">普通员工 / 核心技术人员</option>
+                <option value="LEADER">部门一把手（部长、总裁等）</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="required">个人年收入（万元）</label>
+            <input type="number" id="annual_income" placeholder="请输入真实税前年收入">
+        </div>
+        <div class="form-group">
+            <label>配偶是否共签共贷</label>
+            <select id="spouse_sign">
+                <option value="YES">是（合并计算家庭资产负债）</option>
+                <option value="NO">否（资产隔离，仅算主贷人名下）</option>
+            </select>
+        </div>
+
+        <div class="section-title">三、申请贷款方案意向</div>
+        <div class="form-group">
+            <label class="required">计划贷款年限</label>
+            <select id="loan_years">
+                <option value="1">1 年</option>
+                <option value="2">2 年</option>
+                <option value="3">3 年</option>
+                <option value="4">4 年</option>
+                <option value="5">5 年</option>
+                <option value="6">6 年</option>
+                <option value="7">7 年（专案最长期限）</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="required">还款方式</label>
+            <select id="repay_method">
+                <option value="DEBX">等额本息</option>
+                <option value="DEBJ">等额本金</option>
+                <option value="XFXB">按月付息，到期还本（限3年及以下期限）</option>
+                <option value="JDFFA">阶段还款法（每年还本金5%）</option>
+            </select>
+        </div>
+
+        <div class="section-title">四、资产与负债（选填，空值默认为0）</div>
+        <div class="form-group">
+            <label>房产评估总值（万元）</label>
+            <input type="number" id="asset_house" value="0">
+        </div>
+        <div class="form-group">
+            <label>金融资产总值（万元，含股票/基金/内部股/理财等）</label>
+            <input type="number" id="asset_finance" value="0">
+        </div>
+        <div class="form-group">
+            <label>银行近三个月日均存款（万元）</label>
+            <input type="number" id="asset_deposit" value="0">
+        </div>
+        <div class="form-group">
+            <label>名下已有信用类贷款余额（万元）</label>
+            <input type="number" id="loan_credit" value="0">
+        </div>
+        <div class="form-group">
+            <label>主贷人名下总负债余额（万元，含房贷、车贷及上述信用贷等）</label>
+            <input type="number" id="total_debt" value="0">
+        </div>
+        <div class="form-group">
+            <label>当前月所有已有债务支出（万元/月）</label>
+            <input type="number" id="monthly_payment" value="0">
+            <span class="hint">注：不包含本次申请贷款的预计供款</span>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" onclick="calculateLoan()">开始额度测算</button>
+        </div>
+    </div>
+
+    <div id="result">
+        <p style="color: #999; text-align: center; margin: 0;">请填写上方带有红色星号（*）的必填项并点击按钮，测算报告将直接在此处展示。</p>
+    </div>
+
+    <div class="disclaimer">
+        免责声明：本结果仅作为贷款额度参考，最终结果以实际审批为准。
+    </div>
+</div>
+
+<script>
+// 后台金融引擎：计算特定额度下的首月/月供金额 (用于DTI卡压，不输出至前端)
+function getMonthlyPayment(P, Y, method, rate) {
+    if (P <= 0) return 0;
+    const N = Y * 12; 
+    const R = rate / 12; 
+
+    switch(method) {
+        case "DEBX": 
+            return (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+        case "DEBJ": 
+            return (P / N) + (P * R);
+        case "XFXB": 
+            return P * R;
+        case "JDFFA": 
+            return (P * 0.05 / 12) + (P * R);
+        default:
+            return 0;
+    }
+}
+
+function calculateLoan() {
+    const resultDiv = document.getElementById('result');
+    
+    // 1. 获取输入值
+    const ageVal = document.getElementById('age').value;
+    const nationality = document.getElementById('nationality').value;
+    const sz_related = document.getElementById('sz_related').value;
+    const job_status = document.getElementById('job_status').value;
+    const level = document.getElementById('level').value;
+    const annual_income_val = document.getElementById('annual_income').value;
+    
+    const loan_years = parseInt(document.getElementById('loan_years').value) || 1;
+    const repay_method = document.getElementById('repay_method').value;
+
+    // 2. 必填校验
+    if (!ageVal || !nationality || !sz_related || !job_status || !level || !annual_income_val) {
+        resultDiv.innerHTML = `
+            <h3 style="color:#d9383a; margin-top:0;">提示：存在未填写的必填项</h3>
+            <p style="color:#e6a23c; font-weight:bold;">请务必填写或选择带有红星(*)的评估要素。</p>
+        `;
+        return;
+    }
+
+    // 方案政策合规校验
+    if (loan_years > 3 && repay_method === "XFXB") {
+        resultDiv.innerHTML = `
+            <h3 style="color:#d9383a; margin-top:0;">方案合规性拦截</h3>
+            <p class="reject">政策冲突：贷款期限超过 3 年（不含）的，还款方式不得为“按月付息，到期还本”。</p>
+            <p style="color:#666; font-size:14px;">请重新调整贷款年限或还款方式。</p>
+        `;
+        return;
+    }
+
+    // 数据类型转换
+    const age = parseInt(ageVal) || 0;
+    const annual_income = parseFloat(annual_income_val) || 0;
+    const position = document.getElementById('position').value;
+    
+    const asset_house = parseFloat(document.getElementById('asset_house').value) || 0;
+    const asset_finance = parseFloat(document.getElementById('asset_finance').value) || 0;
+    const asset_deposit = parseFloat(document.getElementById('asset_deposit').value) || 0;
+    const loan_credit = parseFloat(document.getElementById('loan_credit').value) || 0;
+    const total_debt = parseFloat(document.getElementById('total_debt').value) || 0;
+    const monthly_payment = parseFloat(document.getElementById('monthly_payment').value) || 0;
+
+    // 3. 基础准入风控拦截
+    if (age < 18 || age > 60 || nationality !== 'CN' || sz_related !== 'YES' || job_status !== 'YES' || level === 'under17') {
+        resultDiv.innerHTML = `
+            <h3 style="color:#d9383a; margin-top:0;">测算结果：未通过基本准入</h3>
+            <p class="reject">该客户不符合本专案的硬性准入底线：</p>
+            <ul style="color:#666; line-height:1.6; font-size:14px; padding-left:20px;">
+                <li>年龄需在 18-60 周岁，且为中国国籍（含港澳台）</li>
+                <li>须满足：深圳户籍、深圳社保纳税 或 深圳本地工作</li>
+                <li>须为华为正式员工，且职级在 17 级（含）以上</li>
+            </ul>
+        `;
+        return;
+    }
+
+    // 4. 判定职级上限及收入倍数比例
+    let clientType = ""; let limit_level = 0; let multiplier = 0;  
+    if (level === "17") { clientType = "优质客户"; limit_level = 100; multiplier = 3; }
+    else if (level === "18" || level === "19") {
+        if (annual_income < 80) { clientType = "优质客户"; limit_level = 100; multiplier = 3; }
+        else { clientType = "高端客户"; limit_level = (level === "18") ? 100 : 200; multiplier = 4; }
+    } else if (level === "20") {
+        clientType = "高端客户"; multiplier = 4;
+        if (annual_income < 150) { limit_level = 200; }
+        else { limit_level = (position === "LEADER") ? 300 : 250; }
+    }
+
+    // 5. 交叉测算初评额度
+    let limit_income = annual_income * multiplier;
+    let limit_max = Math.min(limit_level, limit_income);
+    
+    let processLog = `<li>客户归类：<b>${clientType} (华为 ${level}级)</b></li>`;
+    processLog += `<li>专案职级上限额度：${limit_level} 万元</li>`;
+    processLog += `<li>年收入倍数限额：${limit_income.toFixed(2)} 万元</li>`;
+
+    // 6. 大额净资产核验
+    let total_assets = asset_house + (asset_finance * 0.5) + asset_deposit; 
+    let net_assets = total_assets - total_debt;
+
+    if (limit_max > 100 || loan_credit > 100) {
+        processLog += `<li style="color:#bf7300; font-weight:bold;">[资产核验] 触发大额贷款资产核验</li>`;
+        if (net_assets < limit_max) {
+            processLog += `<li style="color:#d9383a;">核验提示：净资产未完全覆盖。执行专案降额规则。</li>`;
+            let reduced_limit = limit_income - loan_credit;
+            limit_max = Math.min(limit_max, Math.max(0, reduced_limit));
+        } else {
+            processLog += `<li style="color:green;">核验提示：净资产合规，通过核验。</li>`;
+        }
+    }
+
+    // 7. 后台 DTI 55% 压力卡压与额度回溯（按3%化利率暗中卡压）
+    const monthly_income = annual_income / 12;
+    const max_allow_total_monthly_debt = monthly_income * 0.55; 
+    
+    let current_new_loan_payment = getMonthlyPayment(limit_max, loan_years, repay_method, 0.03);
+    let total_future_monthly_debt = monthly_payment + current_new_loan_payment;
+
+    if (total_future_monthly_debt > max_allow_total_monthly_debt) {
+        processLog += `<li style="color:#d9383a; font-weight:bold;">[DTI风控] 客户综合负债率预计突破 55% 红线。执行额度压降回溯...</li>`;
+        while (limit_max > 0) {
+            limit_max -= 0.5; 
+            current_new_loan_payment = getMonthlyPayment(limit_max, loan_years, repay_method, 0.03);
+            if ((monthly_payment + current_new_loan_payment) <= max_allow_total_monthly_debt) {
+                break; 
+            }
+        }
+        if (limit_max < 0) limit_max = 0;
+        processLog += `<li style="color:#d9383a; font-weight:bold;">DTI卡压结果：额度已调减至符合还款能力底线。</li>`;
+    } else {
+        processLog += `<li style="color:green;">DTI风控提示：还款能力校验通过。</li>`;
+    }
+
+    // 边界兜底
+    if (limit_max < 0) limit_max = 0;
+    if (limit_max > 300) limit_max = 300; 
+
+    // 8. 实时渲染精简报告内容
+    resultDiv.innerHTML = `
+        <h3 style="color:#0066cc; margin-top:0;">测算评估报告</h3>
+        <div class="result-item">客户分类：<strong>${clientType}</strong></div>
+        <div class="result-item">最终预估最高可贷额度：<span class="result-highlight">${limit_max.toFixed(2)} 万元</span></div>
+        <hr style="border:none; border-top:1px dashed #bcd6ff; margin:15px 0;">
+        <div style="font-size:13px; color:#555;">
+            <strong>核心风控逻辑演进树：</strong>
+            <ul style="padding-left:18px; margin-top:6px; line-height:1.8;">
+                ${processLog}
+            </ul>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
